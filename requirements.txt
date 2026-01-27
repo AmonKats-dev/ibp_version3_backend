@@ -24,7 +24,6 @@ passlib==1.7.4
 # pandas>=1.5.0,<3.0.0
 openpyxl==3.1.2
 pdfkit==1.0.0
-xhtml2pdf==0.2.16
 
 # Utilities
 requests==2.31.0

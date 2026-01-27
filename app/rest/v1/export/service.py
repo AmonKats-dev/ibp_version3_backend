@@ -8,7 +8,6 @@ from app.constants import PDF, WORD
 from app.core import BaseService
 from app.utils import validate_schema
 from flask import current_app
-from xhtml2pdf import pisa
 
 from .resource import ExportView
 from .schema import ExportSchema
