@@ -83,7 +83,7 @@ To connect the frontend:
 
 2. **Redeploy the backend** on Railway after CORS/preflight changes so OPTIONS preflight is handled.
 
-**Verify CORS from the terminal** (after deploy):
+**Verify CORS from the terminal and start** (after deploy):
 ```bash
 curl -s -D - -X OPTIONS -H "Origin: https://ibp-frontend-v3.vercel.app" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: Content-Type" "https://ibpversion3backend-production.up.railway.app/api/v1/auth/login" -o /dev/null
 ```
