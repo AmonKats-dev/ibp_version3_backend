@@ -12,5 +12,6 @@ logs/**
 !logs/.gitkeep
 
 !conf/sample_config.ini
+!conf/schema.json
 tests/*.sql
 *.sql
