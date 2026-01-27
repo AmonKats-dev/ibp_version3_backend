@@ -82,3 +82,9 @@ To connect the frontend:
    - Redeploy the frontend so the new variable is used.
 
 2. **Redeploy the backend** on Railway after CORS/preflight changes so OPTIONS preflight is handled.
+
+**Verify CORS from the terminal** (after deploy):
+```bash
+curl -s -D - -X OPTIONS -H "Origin: https://ibp-frontend-v3.vercel.app" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: Content-Type" "https://ibpversion3backend-production.up.railway.app/api/v1/auth/login" -o /dev/null
+```
+You should see `Access-Control-Allow-Origin: https://ibp-frontend-v3.vercel.app` in the response headers. If not, the OPTIONS request may not be reaching the Flask app (check Railway logs and that the service is running).

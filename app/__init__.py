@@ -71,7 +71,8 @@ def create_app(**kwargs):
 
     _CORS_ORIGINS = ["http://localhost:3000", "http://127.0.0.1:3000", "https://ibp-frontend-v3.vercel.app"]
 
-    # Run before Flask-CORS so we handle OPTIONS first and always attach CORS headers.
+    # Handle OPTIONS preflight first. Always set CORS headers (no conditionals) so
+    # preflight succeeds even if Origin is stripped by a proxy or differs slightly.
     @app.before_request
     def handle_preflight():
         from flask import request, make_response
@@ -79,16 +80,10 @@ def create_app(**kwargs):
             resp = make_response()
             resp.status_code = 204
             resp.headers['Access-Control-Max-Age'] = '3600'
-            origin = request.headers.get('Origin')
-            allow_origin = origin if (origin and origin in _CORS_ORIGINS) else None
-            # If Origin was stripped by a proxy, allow the known Vercel frontend for preflight
-            if not allow_origin and request.headers.get('Access-Control-Request-Method'):
-                allow_origin = 'https://ibp-frontend-v3.vercel.app'
-            if allow_origin:
-                resp.headers['Access-Control-Allow-Origin'] = allow_origin
-                resp.headers['Access-Control-Allow-Credentials'] = 'true'
-                resp.headers['Access-Control-Allow-Methods'] = 'GET, PUT, POST, DELETE, OPTIONS, PATCH'
-                resp.headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization, X-Requested-With, Origin, Accept'
+            resp.headers['Access-Control-Allow-Origin'] = 'https://ibp-frontend-v3.vercel.app'
+            resp.headers['Access-Control-Allow-Credentials'] = 'true'
+            resp.headers['Access-Control-Allow-Methods'] = 'GET, PUT, POST, DELETE, OPTIONS, PATCH'
+            resp.headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization, X-Requested-With, Origin, Accept'
             return resp
 
     CORS(app, resources={
