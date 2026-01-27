@@ -29,7 +29,7 @@ class BaseList(Resource):
             })
             error_response.status_code = 500
             origin = request.headers.get('Origin')
-            if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000"]:
+            if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000", "https://ibp-frontend-v3.vercel.app"]:
                 error_response.headers['Access-Control-Allow-Origin'] = origin
                 error_response.headers['Access-Control-Allow-Credentials'] = 'true'
             return error_response
@@ -76,7 +76,7 @@ class BaseList(Resource):
         
         # Ensure CORS headers are set
         origin = request.headers.get('Origin')
-        if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000"]:
+        if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000", "https://ibp-frontend-v3.vercel.app"]:
             response.headers['Access-Control-Allow-Origin'] = origin
             response.headers['Access-Control-Allow-Credentials'] = 'true'
             response.headers['Access-Control-Allow-Methods'] = 'GET, PUT, POST, DELETE, OPTIONS, PATCH'
@@ -91,7 +91,7 @@ class BaseList(Resource):
         response = jsonify({})
         response.status_code = 200
         origin = request.headers.get('Origin')
-        if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000"]:
+        if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000", "https://ibp-frontend-v3.vercel.app"]:
             response.headers['Access-Control-Allow-Origin'] = origin
             response.headers['Access-Control-Allow-Credentials'] = 'true'
             response.headers['Access-Control-Allow-Methods'] = 'GET, PUT, POST, DELETE, OPTIONS, PATCH'
@@ -116,7 +116,7 @@ class BaseList(Resource):
             response.status_code = 201
             # Ensure CORS headers are set
             origin = request.headers.get('Origin')
-            if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000"]:
+            if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000", "https://ibp-frontend-v3.vercel.app"]:
                 response.headers['Access-Control-Allow-Origin'] = origin
                 response.headers['Access-Control-Allow-Credentials'] = 'true'
                 response.headers['Access-Control-Allow-Methods'] = 'GET, PUT, POST, DELETE, OPTIONS, PATCH'
@@ -156,7 +156,7 @@ class BaseList(Resource):
             
             # Ensure CORS headers are set on error response
             origin = request.headers.get('Origin')
-            if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000"]:
+            if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000", "https://ibp-frontend-v3.vercel.app"]:
                 error_response.headers['Access-Control-Allow-Origin'] = origin
                 error_response.headers['Access-Control-Allow-Credentials'] = 'true'
                 error_response.headers['Access-Control-Allow-Methods'] = 'GET, PUT, POST, DELETE, OPTIONS, PATCH'

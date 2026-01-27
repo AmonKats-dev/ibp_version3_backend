@@ -71,7 +71,7 @@ def create_app(**kwargs):
 
     CORS(app, resources={
         r"/*": {
-            "origins": ["http://localhost:3000", "http://127.0.0.1:3000"],
+            "origins": ["http://localhost:3000", "http://127.0.0.1:3000", "https://ibp-frontend-v3.vercel.app"],
             "expose_headers": ["content-range", "Content-Range"],
             "cors_methods": ["GET", "PUT", "POST", "DELETE", "OPTIONS", "PATCH"],
             "allow_headers": ["Content-Type", "Authorization", "X-Requested-With", "Origin", "Accept"],
@@ -83,7 +83,7 @@ def create_app(**kwargs):
     def after_request(response):
         from flask import request
         origin = request.headers.get('Origin')
-        if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000"]:
+        if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000", "https://ibp-frontend-v3.vercel.app"]:
             # Always set CORS headers (override any existing ones to ensure they're correct)
             response.headers['Access-Control-Allow-Origin'] = origin
             response.headers['Access-Control-Allow-Credentials'] = 'true'
@@ -161,7 +161,7 @@ def create_app(**kwargs):
         
         # Set CORS headers
         origin = request.headers.get('Origin')
-        if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000"]:
+        if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000", "https://ibp-frontend-v3.vercel.app"]:
             response.headers['Access-Control-Allow-Origin'] = origin
             response.headers['Access-Control-Allow-Credentials'] = 'true'
             response.headers['Access-Control-Allow-Methods'] = 'GET, PUT, POST, DELETE, OPTIONS, PATCH'
@@ -229,7 +229,7 @@ def create_app(**kwargs):
         
         # Set CORS headers
         origin = request.headers.get('Origin')
-        if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000"]:
+        if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000", "https://ibp-frontend-v3.vercel.app"]:
             response.headers['Access-Control-Allow-Origin'] = origin
             response.headers['Access-Control-Allow-Credentials'] = 'true'
             response.headers['Access-Control-Allow-Methods'] = 'GET, PUT, POST, DELETE, OPTIONS, PATCH'
@@ -373,7 +373,7 @@ def create_app(**kwargs):
             response = jsonify({})
             response.status_code = 200
             origin = request.headers.get('Origin')
-            if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000"]:
+            if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000", "https://ibp-frontend-v3.vercel.app"]:
                 response.headers['Access-Control-Allow-Origin'] = origin
                 response.headers['Access-Control-Allow-Credentials'] = 'true'
                 response.headers['Access-Control-Allow-Methods'] = 'GET, PUT, POST, DELETE, OPTIONS, PATCH'
@@ -392,7 +392,7 @@ def create_app(**kwargs):
             response = jsonify({})
             response.status_code = 200
             origin = request.headers.get('Origin')
-            if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000"]:
+            if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000", "https://ibp-frontend-v3.vercel.app"]:
                 response.headers['Access-Control-Allow-Origin'] = origin
                 response.headers['Access-Control-Allow-Credentials'] = 'true'
                 response.headers['Access-Control-Allow-Methods'] = 'GET, PUT, POST, DELETE, OPTIONS, PATCH'

@@ -60,3 +60,20 @@ celery -A celery_worker.celery flower
 ```
 
 and visit `http://localhost:5555`
+
+### Connecting to the Vercel frontend
+
+The API allows requests from **https://ibp-frontend-v3.vercel.app** (CORS is configured in `app/__init__.py`, `app/core/base_controller.py`, and `app/rest/v1/user/resource.py`).
+
+**Production backend:** `https://ibpversion3backend-production.up.railway.app`
+
+To connect the frontend:
+
+1. **In the Vercel project** for [ibp-frontend-v3](https://ibp-frontend-v3.vercel.app):
+   - **Settings → Environment Variables**
+   - Set the variable the frontend uses for the API (commonly `VITE_API_URL`, `REACT_APP_API_URL`, or `NEXT_PUBLIC_API_URL`) to:
+     ```
+     https://ibpversion3backend-production.up.railway.app
+     ```
+     (no trailing slash)
+   - Redeploy the frontend so the new variable is used.

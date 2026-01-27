@@ -198,7 +198,7 @@ class AuthSwitch(Resource):
                 mimetype='application/json'
             )
             origin = request.headers.get('Origin')
-            if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000"]:
+            if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000", "https://ibp-frontend-v3.vercel.app"]:
                 error_response.headers['Access-Control-Allow-Origin'] = origin
                 error_response.headers['Access-Control-Allow-Credentials'] = 'true'
                 error_response.headers['Access-Control-Allow-Methods'] = 'GET, PUT, POST, DELETE, OPTIONS, PATCH'
@@ -232,7 +232,7 @@ class AuthSwitch(Resource):
                             mimetype='application/json'
                         )
                         origin = request.headers.get('Origin')
-                        if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000"]:
+                        if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000", "https://ibp-frontend-v3.vercel.app"]:
                             error_response.headers['Access-Control-Allow-Origin'] = origin
                             error_response.headers['Access-Control-Allow-Credentials'] = 'true'
                             error_response.headers['Access-Control-Allow-Methods'] = 'GET, PUT, POST, DELETE, OPTIONS, PATCH'
@@ -264,7 +264,7 @@ class AuthSwitch(Resource):
                     mimetype='application/json'
                 )
                 origin = request.headers.get('Origin')
-                if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000"]:
+                if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000", "https://ibp-frontend-v3.vercel.app"]:
                     error_response.headers['Access-Control-Allow-Origin'] = origin
                     error_response.headers['Access-Control-Allow-Credentials'] = 'true'
                     error_response.headers['Access-Control-Allow-Methods'] = 'GET, PUT, POST, DELETE, OPTIONS, PATCH'
@@ -285,7 +285,7 @@ class AuthSwitch(Resource):
                         mimetype='application/json'
                     )
                     origin = request.headers.get('Origin')
-                    if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000"]:
+                    if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000", "https://ibp-frontend-v3.vercel.app"]:
                         error_response.headers['Access-Control-Allow-Origin'] = origin
                         error_response.headers['Access-Control-Allow-Credentials'] = 'true'
                         error_response.headers['Access-Control-Allow-Methods'] = 'GET, PUT, POST, DELETE, OPTIONS, PATCH'
@@ -434,7 +434,7 @@ class AuthSwitch(Resource):
             )
             
             origin = request.headers.get('Origin')
-            if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000"]:
+            if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000", "https://ibp-frontend-v3.vercel.app"]:
                 response.headers['Access-Control-Allow-Origin'] = origin
                 response.headers['Access-Control-Allow-Credentials'] = 'true'
                 response.headers['Access-Control-Allow-Methods'] = 'GET, PUT, POST, DELETE, OPTIONS, PATCH'
@@ -471,7 +471,7 @@ class AuthSwitch(Resource):
             
             # Set CORS headers
             origin = request.headers.get('Origin')
-            if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000"]:
+            if origin and origin in ["http://localhost:3000", "http://127.0.0.1:3000", "https://ibp-frontend-v3.vercel.app"]:
                 error_response.headers['Access-Control-Allow-Origin'] = origin
                 error_response.headers['Access-Control-Allow-Credentials'] = 'true'
                 error_response.headers['Access-Control-Allow-Methods'] = 'GET, PUT, POST, DELETE, OPTIONS, PATCH'
