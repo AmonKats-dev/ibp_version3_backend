@@ -67,13 +67,18 @@ The API allows requests from **https://ibp-frontend-v3.vercel.app** (CORS is con
 
 **Production backend:** `https://ibpversion3backend-production.up.railway.app`
 
+**API base path:** all endpoints are under `/api/v1` (e.g. login is `/api/v1/auth/login`).  
+The frontend base URL must include `/api/v1` or each path must, e.g. `https://ibpversion3backend-production.up.railway.app/api/v1`.
+
 To connect the frontend:
 
 1. **In the Vercel project** for [ibp-frontend-v3](https://ibp-frontend-v3.vercel.app):
    - **Settings → Environment Variables**
-   - Set the variable the frontend uses for the API (commonly `VITE_API_URL`, `REACT_APP_API_URL`, or `NEXT_PUBLIC_API_URL`) to:
+   - Set the API base URL (e.g. `VITE_API_URL`, `REACT_APP_API_URL`, `NEXT_PUBLIC_API_URL`) to:
      ```
-     https://ibpversion3backend-production.up.railway.app
+     https://ibpversion3backend-production.up.railway.app/api/v1
      ```
-     (no trailing slash)
+     (so that `auth/login` becomes `.../api/v1/auth/login`)
    - Redeploy the frontend so the new variable is used.
+
+2. **Redeploy the backend** on Railway after CORS/preflight changes so OPTIONS preflight is handled.

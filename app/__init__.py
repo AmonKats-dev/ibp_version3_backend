@@ -77,7 +77,17 @@ def create_app(**kwargs):
             "allow_headers": ["Content-Type", "Authorization", "X-Requested-With", "Origin", "Accept"],
             "supports_credentials": True
         }})
-    
+
+    # Handle CORS preflight (OPTIONS) explicitly so it always returns 2xx with CORS headers
+    @app.before_request
+    def handle_preflight():
+        from flask import request, make_response
+        if request.method == 'OPTIONS':
+            resp = make_response()
+            resp.status_code = 204
+            resp.headers['Access-Control-Max-Age'] = '3600'
+            return resp
+
     # Ensure CORS headers are set on all responses, including Flask-RESTful responses
     @app.after_request
     def after_request(response):
