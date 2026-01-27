@@ -83,6 +83,11 @@ To connect the frontend:
 
 2. **Redeploy the backend** on Railway after CORS/preflight changes so OPTIONS preflight is handled.
 
+3. **Railway environment variables** (required for production): In the Railway service, set:
+   - **`DATABASE_URL`** – MySQL URL from the Railway MySQL plugin (e.g. `mysql://user:pass@host:port/db`). The app also accepts **`MYSQL_URL`**.
+   - Optionally **`REDIS_URL`** or **`CELERY_BROKER_URL`** / **`CELERY_RESULT_BACKEND`** if you use Celery; otherwise defaults to `redis://localhost:6379/0` (Celery may fail at runtime if Redis is not available).
+   - Optionally **`LOG_LEVEL`**, **`JWT_EXPIRATION`**, **`APP_ENV`**.
+
 **Verify CORS from the terminal and start** (after deploy):
 ```bash
 curl -s -D - -X OPTIONS -H "Origin: https://ibp-frontend-v3.vercel.app" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: Content-Type" "https://ibpversion3backend-production.up.railway.app/api/v1/auth/login" -o /dev/null
